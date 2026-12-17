@@ -1,0 +1,31 @@
+{
+  "short_name": "ACME",
+  "name": "ACME Virtual Lab",
+  "icons": [
+    {
+      "src": "omnigraph2.ico",
+      "sizes": "256x256",
+      "type": "image/x-icon",
+      "purpose": "any maskable"
+    },  
+    {
+      "src": "omnigraph2256.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    },
+    {
+      "src": "omnigraph248.png",
+      "type": "image/png",
+      "sizes": "48x48"
+    },
+    {
+      "src": "omnigraph216.png",
+      "type": "image/png",
+      "sizes": "16x16"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#888888",
+  "background_color": "#888888"
+}
