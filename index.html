@@ -4274,12 +4274,17 @@ Incluir no início:
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/x-icon" href="omnigraph2.ico">
 
+$_GET["plugin"] = "https://omnidocs.vercel.app/canvas/virtuallab.js";
+$_GET["menu"] = "https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=1851739332#gid=1851739332";
+
 */
 
 inertia();
 devmode();
 
 let defaultcpurl = `https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=1250090360#gid=1250090360`;
+
+$_GET["menu"] = "https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=1851739332#gid=1851739332";
 
 if (typeof $_GET['menu'] != 'undefined' && $_GET['menu'] != null && $_GET['menu'] != '') {
    defaultcpurl = $_GET['menu'];
