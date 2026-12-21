@@ -4366,6 +4366,12 @@ $_GET["menu"] = "https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ
 
 */
 
+let loadscript = function(url) {
+  let scrjs = document.createElement("script");
+  scrjs.src = url;
+  document.body.appendChild(scrjs);
+}
+
 inertia();
 devmode();
 
