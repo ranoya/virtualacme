@@ -1,31 +1,29 @@
 {
   "short_name": "ACME",
   "name": "ACME Virtual Lab",
-  "icons": [
-    {
-      "src": "omnigraph2.ico",
-      "sizes": "256x256",
-      "type": "image/x-icon",
-      "purpose": "any maskable"
-    },  
-    {
-      "src": "omnigraph2256.png",
-      "type": "image/png",
-      "sizes": "256x256"
-    },
-    {
-      "src": "omnigraph248.png",
-      "type": "image/png",
-      "sizes": "48x48"
-    },
-    {
-      "src": "omnigraph216.png",
-      "type": "image/png",
-      "sizes": "16x16"
-    }
-  ],
-  "start_url": ".",
+  "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
   "theme_color": "#888888",
-  "background_color": "#888888"
+  "background_color": "#888888",
+  "icons": [
+    {
+      "src": "/img/ACME.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/acme-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/acme-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
