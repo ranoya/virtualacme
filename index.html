@@ -28,6 +28,7 @@
       var OCULTOS = {
         dc: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/canvas/grupodc.js&menu=&',
         pro: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/materiais/progvlab/progvlabexplorer.js&menu=https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=263245476#gid=263245476',
+        prodataculture: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/materiais/datacanvas/dbdev.js&menu=https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=263245476#gid=263245476',
         ranoya: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/canvas/virtuallab.js&menu=https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=1851739332#gid=1851739332'
       };
       for (var k in OCULTOS) DESTINOS[k] = OCULTOS[k];
@@ -36,6 +37,11 @@
         var params = new URLSearchParams(location.search);
         if (params.has('trocar')) {
           localStorage.removeItem(KEY);
+          return;
+        }
+        // ?professor: mostra o menu com as opções extras (sem redirecionar)
+        if (params.has('professor')) {
+          window.ACME.professor = true;
           return;
         }
         for (var oculto in OCULTOS) {
@@ -159,6 +165,10 @@
       max-width: 900px;
     }
 
+    .opcoes-professor { margin-top: 12px; }
+    .opcoes[hidden] { display: none;
+    }
+
     .opcao {
       font: inherit;
       font-size: 14px;
@@ -227,6 +237,7 @@
       <img src="img/cultura.svg" data-key="cultura" alt="">
       <img src="img/introducao.svg" data-key="introducao" alt="">
       <img src="img/design.svg" data-key="design" alt="">
+      <img src="img/grupo.svg" data-key="grupo" alt="">
     </div>
 
     <div class="abaixo">
@@ -234,6 +245,12 @@
       <button class="opcao" data-key="cultura">Cultura de Dados</button>
       <button class="opcao" data-key="introducao">Introdução aos Materiais da Mídia Computacional</button>
       <button class="opcao" data-key="design">Design Generativo / Paramétrico</button>
+    </div>
+    <!-- Visível só com ?professor -->
+    <div class="opcoes opcoes-professor" role="group" aria-label="Perfis de professor" hidden>
+      <button class="opcao" data-key="prodataculture" data-img="cultura">Professor Cultura de Dados</button>
+      <button class="opcao" data-key="pro" data-img="design">Professor Programação</button>
+      <button class="opcao" data-key="dc" data-img="grupo">Grupo de Pesquisa D+C</button>
     </div>
 
     <div class="confirmacao" hidden role="dialog" aria-live="polite">
@@ -253,19 +270,30 @@
       var KEY = window.ACME.KEY;
       var DESTINOS = window.ACME.DESTINOS;
 
+      if (window.ACME.professor) {
+        document.querySelector('.opcoes-professor').hidden = false;
+      }
+
       var imagens = document.querySelectorAll('.imagem img');
       var opcoes = document.querySelectorAll('.opcao');
       var painel = document.querySelector('.confirmacao');
       var nomePerfil = painel.querySelector('.nome-perfil');
       var selecionado = null;
 
-      var CORES = { cultura: '#FFD000', introducao: '#10C6EE', design: '#00E1AB' };
+      var CORES = {
+        cultura: '#FFD000', introducao: '#10C6EE', design: '#00E1AB',
+        prodataculture: '#d9afdb', pro: '#e6ced6', dc: '#cecd90'
+      };
+      // Imagem de cada perfil (quando difere da chave)
+      var IMAGEM = {};
+      opcoes.forEach(function (b) { IMAGEM[b.dataset.key] = b.dataset.img || b.dataset.key; });
 
       function mostrar(key) {
+        var imgKey = IMAGEM[key] || 'default';
         if (CORES[key]) document.documentElement.style.setProperty('--fundo', CORES[key]);
         else document.documentElement.style.removeProperty('--fundo');
         imagens.forEach(function (img) {
-          img.classList.toggle('ativa', img.dataset.key === key);
+          img.classList.toggle('ativa', img.dataset.key === imgKey);
         });
       }
 
