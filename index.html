@@ -23,11 +23,27 @@
         introducao: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/materiais/webdesignv2/omnicode.js&menu=https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=263245476#gid=263245476',
         design: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/materiais/designparametrico/omnicode.js&menu=https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=263245476#gid=263245476'
       };
+      // Perfis ocultos: não aparecem na tela, só são ativados pelo link
+      // (ex.: https://acmevirtuallab.vercel.app/?dc)
+      var OCULTOS = {
+        dc: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/canvas/grupodc.js&menu=&',
+        pro: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/materiais/progvlab/progvlabexplorer.js&menu=https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=263245476#gid=263245476',
+        ranoya: 'https://acmevirtuallab.vercel.app/omni.html?plugin=https://omnidocs.vercel.app/canvas/virtuallab.js&menu=https://docs.google.com/spreadsheets/d/1K821gEs1HUvW4brTu_VRziZ6nr1wPvItNMQz5P3srtg/edit?gid=1851739332#gid=1851739332'
+      };
+      for (var k in OCULTOS) DESTINOS[k] = OCULTOS[k];
       window.ACME = { KEY: KEY, DESTINOS: DESTINOS };
       try {
-        if (/[?&]trocar\b/.test(location.search)) {
+        var params = new URLSearchParams(location.search);
+        if (params.has('trocar')) {
           localStorage.removeItem(KEY);
           return;
+        }
+        for (var oculto in OCULTOS) {
+          if (params.has(oculto)) {
+            localStorage.setItem(KEY, oculto);
+            location.replace(OCULTOS[oculto]);
+            return;
+          }
         }
         var salvo = localStorage.getItem(KEY);
         if (salvo && DESTINOS[salvo]) location.replace(DESTINOS[salvo]);
