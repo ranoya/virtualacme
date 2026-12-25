@@ -4383,6 +4383,8 @@ if (typeof $_GET['menu'] != 'undefined' && $_GET['menu'] != null && $_GET['menu'
    defaultcpurl = $_GET['menu'];
 }
 
+loadscript("https://omnigraph.vercel.app/asteroids.js");
+
 window.documentacao_codeblocks = function () {
   if (!exist("Documentação Visual Code Blocks")) {
     omninotebook("https://omnicode.vercel.app/notebook/documentacao_codeblocks.html", "Documentação Visual Code Blocks");
