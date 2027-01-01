@@ -4519,6 +4519,26 @@ let loadscript = function(url) {
   document.body.appendChild(scrjs);
 }
 
+let loadastr = function(url) {
+  if (astrisalreadyloaded) {
+    let scrjs = document.createElement("script");
+    scrjs.src = url;
+    document.body.appendChild(scrjs);
+  } else {
+
+    loadscript("https://astr2dengine.vercel.app/asteroids.js");
+    let tryloadastr = setInterval(function() {
+      if (astrisalreadyloaded) {
+        clearInterval(tryloadastr);
+        let scrjs = document.createElement("script");
+        scrjs.src = url;
+        document.body.appendChild(scrjs);
+      }
+    }, 2000);
+
+  }
+}
+
 inertia();
 devmode();
 
