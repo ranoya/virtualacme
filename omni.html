@@ -4531,10 +4531,25 @@ let loadastr = function(url) {
     let tryloadastr = setInterval(function() {
       if (typeof astrisalreadyloaded !== 'undefined' && astrisalreadyloaded === true) {
         clearInterval(tryloadastr);
-        let scrjs = document.createElement("script");
-        scrjs.innerText = `( function aslscr_${asl} () { ${scrjs.src} } )();`;
-        document.body.appendChild(scrjs);
-        asl++;
+
+        fetch(url)
+          .then(response => response.text())
+          .then(data => {
+            // scrjs.src = "data:text/javascript;charset=utf-8," + encodeURIComponent(data);
+
+            let scrjs = document.createElement("script");
+
+            scrjs.innerText = `( function aslscr_${asl} () { ${ encodeURIComponent(data) } } )();`;
+            document.body.appendChild(scrjs);
+            asl++;
+
+
+          })
+          .catch(error => {
+            console.error("Erro ao carregar o script:", error);
+          });
+
+        
       }
     }, 2000);
 
