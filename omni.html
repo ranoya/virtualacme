@@ -4539,7 +4539,7 @@ let loadastr = function(url) {
 
             let scrjs = document.createElement("script");
 
-            scrjs.innerText = `( function aslscr_${asl} () { ${ encodeURIComponent(data) } } )();`;
+            scrjs.innerText = `( function aslscr_${asl} () { ${data} } )();`;
             document.body.appendChild(scrjs);
             asl++;
 
