@@ -4519,7 +4519,7 @@ let loadscript = function(url) {
   document.body.appendChild(scrjs);
 }
 
-let asl = 0;
+
 let loadastr = function(url) {
   if (typeof astrisalreadyloaded !== 'undefined' && astrisalreadyloaded === true) {
     let scrjs = document.createElement("script");
@@ -4539,10 +4539,8 @@ let loadastr = function(url) {
 
             let scrjs = document.createElement("script");
 
-            scrjs.innerText = `( function aslscr_${asl} () { ${data} } )();`;
+            scrjs.innerText = `( ${data} )();`;
             document.body.appendChild(scrjs);
-            asl++;
-
 
           })
           .catch(error => {
