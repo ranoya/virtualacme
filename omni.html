@@ -4520,39 +4520,59 @@ let loadscript = function(url) {
 }
 
 
-let loadastr = function(url) {
-  if (typeof astrisalreadyloaded !== 'undefined' && astrisalreadyloaded === true) {
-    let scrjs = document.createElement("script");
-    scrjs.src = url;
-    document.body.appendChild(scrjs);
-  } else {
+// loadastr(url): carrega e roda um jogo feito com o Asteroids 2D Engine, sem abrir o editor de código.
+//   loadastr("https://meusite.com/jogo.js")
+// Se o engine ainda não estiver no ambiente, carrega antes a versão online. Devolve uma Promise, que se
+// resolve com true quando o jogo começa, ou com false se algo falhar (o erro aparece no console).
+window.loadastr = (function () {
+  var ENGINE = 'https://astr2dengine.vercel.app/asteroids.js';
+  var carga = null; // a carga do engine em andamento: duas chamadas seguidas esperam pela mesma
 
-    loadscript("https://astr2dengine.vercel.app/asteroids.js");
-    let tryloadastr = setInterval(function() {
-      if (typeof astrisalreadyloaded !== 'undefined' && astrisalreadyloaded === true) {
-        clearInterval(tryloadastr);
-
-        fetch(url)
-          .then(response => response.text())
-          .then(data => {
-            // scrjs.src = "data:text/javascript;charset=utf-8," + encodeURIComponent(data);
-
-            let scrjs = document.createElement("script");
-
-            scrjs.innerText = `( ${data} )();`;
-            document.body.appendChild(scrjs);
-
-          })
-          .catch(error => {
-            console.error("Erro ao carregar o script:", error);
-          });
-
-        
-      }
-    }, 2000);
-
+  function engineCarregado() {
+    return typeof astrisalreadyloaded !== 'undefined' && astrisalreadyloaded === true;
   }
-}
+
+  function garantirEngine() {
+    if (engineCarregado()) return Promise.resolve();
+    if (!carga) {
+      carga = new Promise(function (ok, falhou) {
+        var s = document.createElement('script');
+        s.src = ENGINE;
+        s.onload = function () {
+          if (engineCarregado()) ok();
+          else falhou(new Error('o engine carregou, mas astrisalreadyloaded não é true'));
+        };
+        s.onerror = function () { s.remove(); falhou(new Error('não consegui carregar o engine de ' + ENGINE)); };
+        document.head.appendChild(s);
+      });
+      carga.catch(function () { carga = null; }); // se falhou, a próxima chamada tenta de novo
+    }
+    return carga;
+  }
+
+  function buscarJogo(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { // no-cache: confere se há versão mais nova
+      if (!r.ok) throw new Error('o endereço respondeu ' + r.status);
+      return r.text();
+    }, function () {
+      throw new Error('não consegui ler o arquivo (endereço errado, sem conexão, ou o servidor não permite a leitura por outros sites: CORS)');
+    });
+  }
+
+  return function (url) {
+    return garantirEngine().then(function () { return buscarJogo(url); }).then(function (codigo) {
+      // O jogo roda dentro de uma função: const, let, var, function e class do nível principal nascem e
+      // morrem com ela, e não chegam ao ambiente. O código começa na mesma linha do "{" para que os números
+      // de linha dos erros coincidam com os do arquivo; sourceURL faz o console mostrar o endereço do jogo.
+      var jogo = (0, eval)('(function () {' + codigo + '\n})\n//# sourceURL=' + new URL(url, document.baseURI).href);
+      jogo.call(window);
+      return true;
+    }).catch(function (e) {
+      console.error('loadastr: não foi possível rodar ' + url + '.', e);
+      return false;
+    });
+  };
+})();
 
 inertia();
 devmode();
